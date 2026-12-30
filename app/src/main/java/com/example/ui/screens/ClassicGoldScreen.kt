@@ -369,20 +369,6 @@ fun ClassicGoldScreen(
                             color = GoldCardText
                         )
                     }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    // Honest local demo disclaimer (no unauthorized Google Play billing claim)
-                    Text(
-                        text = stringResource(R.string.classic_gold_disclaimer),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp
-                        ),
-                        color = GoldCardMuted.copy(alpha = 0.85f),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 8.dp)
-                    )
                 }
             }
         }

@@ -3,6 +3,7 @@ package com.example
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -115,6 +116,16 @@ private fun PausaNetAppRoot(viewModel: MainViewModel) {
     val previewUpPaused by viewModel.previewUpPaused.collectAsStateWithLifecycle()
     val previewDownPaused by viewModel.previewDownPaused.collectAsStateWithLifecycle()
     val userMessage by viewModel.userMessage.collectAsStateWithLifecycle()
+
+    LaunchedEffect(prefs.allowLandscape, isPrefsLoaded) {
+        if (isPrefsLoaded) {
+            (context as? Activity)?.requestedOrientation = if (prefs.allowLandscape) {
+                ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            } else {
+                ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            }
+        }
+    }
 
     var showAppPicker by remember { mutableStateOf(false) }
     var showBubbleSheet by remember { mutableStateOf(false) }
@@ -399,6 +410,7 @@ private fun PausaNetAppRoot(viewModel: MainViewModel) {
                             permissions = permissions,
                             onEngineConfigChange = viewModel::updateEngineConfig,
                             onClassicModeChange = viewModel::setClassicModeEnabled,
+                            onAllowLandscapeChange = viewModel::setAllowLandscape,
                             onRequestOverlayPermission = ::launchOverlayPermissionSettings,
                             onRequestVpnPermission = ::launchVpnConsent,
                             onRequestNotificationPermission = ::requestNotificationPermissionIfNeeded,
@@ -435,6 +447,7 @@ private fun PausaNetAppRoot(viewModel: MainViewModel) {
                     viewModel.setClassicModeEnabled(enabled)
                     if (!enabled) showClassicSettingsSheet = false
                 },
+                onAllowLandscapeChange = viewModel::setAllowLandscape,
                 onRequestOverlayPermission = ::launchOverlayPermissionSettings,
                 onRequestVpnPermission = ::launchVpnConsent,
                 onRequestNotificationPermission = ::requestNotificationPermissionIfNeeded,

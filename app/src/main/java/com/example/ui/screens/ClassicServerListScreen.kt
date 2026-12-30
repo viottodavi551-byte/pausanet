@@ -680,7 +680,7 @@ fun ClassicServerListScreen(
                     item(key = "header_multihop") {
                         SpecialTabBanner(
                             title = "Servidores MultiHop",
-                            subtitle = "Roteamento em duplo salto (demonstração local)",
+                            subtitle = "Roteamento em duplo salto",
                             icon = { Icon(Icons.Outlined.Route, contentDescription = null, tint = ServerOrange, modifier = Modifier.size(22.dp)) }
                         )
                     }
@@ -709,7 +709,7 @@ fun ClassicServerListScreen(
                     item(key = "header_static_ip") {
                         SpecialTabBanner(
                             title = "Servidores com IP Estático",
-                            subtitle = "Endereços dedicados (demonstração local)",
+                            subtitle = "Endereços dedicados",
                             icon = { Icon(Icons.Outlined.VpnKey, contentDescription = null, tint = ServerOrange, modifier = Modifier.size(22.dp)) }
                         )
                     }

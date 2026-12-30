@@ -161,6 +161,7 @@ data class AppPreferences(
     val shakeSensitivity: Float = 0.55f,
     val notificationControlEnabled: Boolean = true,
     val classicModeEnabled: Boolean = false,
+    val allowLandscape: Boolean = true,
     val classicSelectedServerId: String = "auto",
     val classicFavoriteServerIds: List<String> = emptyList(),
     val profiles: List<SavedProfile> = emptyList(),

@@ -63,6 +63,7 @@ class AppPreferencesRepository(private val context: Context) {
         val DUAL_BUTTONS = booleanPreferencesKey("engine_dual_buttons")
         val PRE_WARM_TUNNEL = booleanPreferencesKey("engine_pre_warm_tunnel")
         val CLASSIC_MODE = booleanPreferencesKey("ui_classic_mode")
+        val ALLOW_LANDSCAPE = booleanPreferencesKey("ui_allow_landscape")
         val CLASSIC_SERVER_ID = stringPreferencesKey("classic_selected_server_id")
         val CLASSIC_FAVORITES_JSON = stringPreferencesKey("classic_favorite_servers_json")
 
@@ -136,6 +137,7 @@ class AppPreferencesRepository(private val context: Context) {
             shakeSensitivity = prefs[Keys.SHAKE_SENSITIVITY] ?: 0.55f,
             notificationControlEnabled = prefs[Keys.NOTIF_CONTROL] ?: true,
             classicModeEnabled = prefs[Keys.CLASSIC_MODE] ?: false,
+            allowLandscape = prefs[Keys.ALLOW_LANDSCAPE] ?: true,
             classicSelectedServerId = prefs[Keys.CLASSIC_SERVER_ID] ?: "auto",
             classicFavoriteServerIds = decodeStringList(prefs[Keys.CLASSIC_FAVORITES_JSON]),
             profiles = decodeProfiles(prefs[Keys.PROFILES_JSON]),
@@ -201,6 +203,10 @@ class AppPreferencesRepository(private val context: Context) {
 
     suspend fun setClassicModeEnabled(enabled: Boolean) {
         context.dataStore.edit { it[Keys.CLASSIC_MODE] = enabled }
+    }
+
+    suspend fun setAllowLandscape(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.ALLOW_LANDSCAPE] = enabled }
     }
 
     suspend fun setClassicSelectedServerId(serverId: String) {

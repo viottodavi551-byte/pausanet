@@ -184,16 +184,20 @@ fun ClassicModeScreen(
         }
     }
 
-    val randomAutoServer = remember { pickRandomClassicServer() }
-    LaunchedEffect(prefs.classicSelectedServerId) {
-        if (prefs.classicSelectedServerId == "auto") {
-            onSelectServer(randomAutoServer.id)
+    var sessionAutoServer by remember { mutableStateOf<ClassicServerItem?>(null) }
+    LaunchedEffect(phase, prefs.classicSelectedServerId) {
+        if (prefs.classicSelectedServerId == "auto" && phase != ClassicConnectionPhase.IDLE) {
+            if (sessionAutoServer == null) {
+                sessionAutoServer = pickRandomClassicServer()
+            }
+        } else if (phase == ClassicConnectionPhase.IDLE) {
+            sessionAutoServer = null
         }
     }
 
-    val selectedServer = remember(prefs.classicSelectedServerId, randomAutoServer) {
-        if (prefs.classicSelectedServerId == "auto") {
-            randomAutoServer
+    val selectedServer = remember(prefs.classicSelectedServerId, sessionAutoServer, phase) {
+        if (prefs.classicSelectedServerId == "auto" && phase != ClassicConnectionPhase.IDLE) {
+            sessionAutoServer ?: pickRandomClassicServer()
         } else {
             findClassicServerById(prefs.classicSelectedServerId)
         }
@@ -446,8 +450,12 @@ fun ClassicModeScreen(
                     selectedServerId = prefs.classicSelectedServerId,
                     favoriteServerIds = prefs.classicFavoriteServerIds,
                     onSelectServer = { item ->
-                        val resolvedId = if (item.isAuto) pickRandomClassicServer().id else item.id
-                        onSelectServer(resolvedId)
+                        if (item.isAuto) {
+                            sessionAutoServer = pickRandomClassicServer()
+                        } else {
+                            sessionAutoServer = null
+                        }
+                        onSelectServer(item.id)
                         showServerList = false
                         // Immediately request local VPN standby connection WITHOUT floating bubble
                         onRequestStandbyConnect()

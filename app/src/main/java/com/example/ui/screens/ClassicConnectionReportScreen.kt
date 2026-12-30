@@ -187,7 +187,7 @@ fun ClassicConnectionReportScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = "Resumo da sessão local (demonstração).",
+            text = "Resumo da sessão local.",
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
             color = ReportMuted,
             textAlign = TextAlign.Center,

@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,15 +10,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,9 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -54,8 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-private val PromoIndigoTop = Color(0xFF283174)
-private val PromoIndigoMain = Color(0xFF4353AF)
+private val PromoIndigoTop = Color(0xFF333D97)
 private val PromoIndigoButton = Color(0xFF5A6BC8)
 private val PromoOrange = Color(0xFFFF7A3D)
 private val PromoOrangeSelected = Color(0xFFFF6E31)
@@ -88,46 +87,31 @@ fun ClassicPostConnectPromo(
         modifier = modifier
             .fillMaxSize()
             .background(Color.White)
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
     ) {
-        // Upper Indigo Illustration Banner using the exact reference artwork
+        // Upper Indigo Illustration Banner showing 100% of the artwork (no crop!)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(255.dp)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(PromoIndigoTop, PromoIndigoMain)
-                    )
-                )
+                .background(PromoIndigoTop)
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.promo_banner),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.BottomCenter,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 560.dp)
-                    .align(Alignment.BottomCenter)
-            )
-
-            // Smooth white convex bottom curve joining cleanly into the white lower body
-            Canvas(
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(34.dp)
-                    .align(Alignment.BottomCenter)
+                    .statusBarsPadding()
             ) {
-                val w = size.width
-                val h = size.height
-                val whiteCurve = Path().apply {
-                    moveTo(0f, 0f)
-                    quadraticTo(w * 0.5f, h * 1.45f, w, 0f)
-                    lineTo(w, h)
-                    lineTo(0f, h)
-                    close()
-                }
-                drawPath(whiteCurve, color = Color.White)
+                Image(
+                    painter = painterResource(id = R.drawable.promo_banner),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.BottomCenter,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 310.dp)
+                        .aspectRatio(493f / 303f)
+                )
             }
 
             // Close button (48dp touch target)
@@ -136,138 +120,127 @@ fun ClassicPostConnectPromo(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .statusBarsPadding()
-                    .padding(top = 8.dp, end = 8.dp)
+                    .padding(top = 6.dp, end = 6.dp)
                     .testTag("classic_promo_close_button")
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(30.dp)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.28f))
+                        .background(Color.White.copy(alpha = 0.25f))
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "Fechar",
                         tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(16.dp)
                     )
                 }
             }
         }
 
-        // Scrollable lower white body (centered max width so landscape keeps clean vertical proportions)
+        // Lower white body matching photo 2 balanced spacing
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
-                .background(Color.White)
-                .verticalScroll(rememberScrollState())
+                .widthIn(max = 460.dp)
                 .padding(horizontal = 24.dp)
-                .navigationBarsPadding()
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 420.dp)
-            ) {
-                Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(48.dp))
 
-                // Benefits list with orange checkmarks
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                ) {
-                    benefits.forEach { text ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = PromoOrange,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = text,
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Normal,
-                                    fontSize = 16.sp
-                                ),
-                                color = PromoInk
-                            )
-                        }
+            // Benefits list with orange checkmarks
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier
+                    .wrapContentWidth()
+            ) {
+                benefits.forEach { text ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = PromoOrange,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 16.sp
+                            ),
+                            color = PromoInk
+                        )
                     }
                 }
-
-                Spacer(modifier = Modifier.height(34.dp))
-
-                // Option 1: 1 MÊS
-                PromoPlanPill(
-                    title = "1 MÊS",
-                    priceRight = "R$ 61,99/mês",
-                    subRight = null,
-                    badgeText = null,
-                    selected = !selectedAnnual,
-                    onClick = { selectedAnnual = false },
-                    testTag = "classic_promo_plan_monthly"
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // Option 2: 1 ANO (POUPE 58%)
-                PromoPlanPill(
-                    title = "1 ANO",
-                    priceRight = "R$ 314,99/ ano",
-                    subRight = "R$ 26,25/mês",
-                    badgeText = "POUPE 58%",
-                    selected = selectedAnnual,
-                    onClick = { selectedAnnual = true },
-                    testTag = "classic_promo_plan_annual"
-                )
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Primary Indigo CTA button
-                Button(
-                    onClick = onTryPremiumMock,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = PromoIndigoButton,
-                        contentColor = Color.White
-                    ),
-                    shape = RoundedCornerShape(999.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp)
-                        .testTag("classic_promo_cta_button")
-                ) {
-                    Text(
-                        text = "Experimente o Premium de Graça",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
-                        )
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Text(
-                    text = if (selectedAnnual) {
-                        "7 dias de teste gratuito. Depois R$ 314,99/ano."
-                    } else {
-                        "7 dias de teste gratuito. Depois R$ 61,99/mês."
-                    },
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
-                    color = PromoMuted,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
             }
+
+            Spacer(modifier = Modifier.height(64.dp))
+
+            // Option 1: 1 MÊS
+            PromoPlanPill(
+                title = "1 MÊS",
+                priceRight = "R$ 61,99/mês",
+                subRight = null,
+                badgeText = null,
+                selected = !selectedAnnual,
+                onClick = { selectedAnnual = false },
+                testTag = "classic_promo_plan_monthly"
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Option 2: 1 ANO (POUPE 58%)
+            PromoPlanPill(
+                title = "1 ANO",
+                priceRight = "R$ 314,99/ ano",
+                subRight = "R$ 26,25/mês",
+                badgeText = "POUPE 58%",
+                selected = selectedAnnual,
+                onClick = { selectedAnnual = true },
+                testTag = "classic_promo_plan_annual"
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            // Primary Indigo CTA button
+            Button(
+                onClick = onTryPremiumMock,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = PromoIndigoButton,
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(999.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .testTag("classic_promo_cta_button")
+            ) {
+                Text(
+                    text = "Experimente o Premium de Graça",
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = if (selectedAnnual) {
+                    "7 dias de teste gratuito. Depois R$ 314,99/ano."
+                } else {
+                    "7 dias de teste gratuito. Depois R$ 61,99/mês."
+                },
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+                color = PromoMuted,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
         }
     }
 }
