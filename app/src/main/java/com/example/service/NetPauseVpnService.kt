@@ -80,9 +80,11 @@ class NetPauseVpnService : VpnService() {
 
         val builder = Builder()
             .setSession("PausaNet Local")
-            .setMtu(1500)
+            .setMtu(PacketRelayEngine.TUN_MTU)
             .addAddress("10.215.173.1", 32)
             .addRoute("0.0.0.0", 0)
+            .addDnsServer("1.1.1.1")
+            .addDnsServer("8.8.8.8")
             .setBlocking(true)
 
         var addedCount = 0

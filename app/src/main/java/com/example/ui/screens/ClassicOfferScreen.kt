@@ -423,16 +423,7 @@ fun ClassicOfferScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Honest local demo disclaimer (no Google Play billing claim)
-            Text(
-                text = stringResource(R.string.classic_gold_disclaimer),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                color = OfferMuted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(bottom = 18.dp)
-            )
+            Spacer(modifier = Modifier.height(18.dp))
         }
     }
 }

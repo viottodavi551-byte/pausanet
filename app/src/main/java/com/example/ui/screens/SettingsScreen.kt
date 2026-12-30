@@ -78,6 +78,7 @@ fun SettingsScreen(
     permissions: PermissionsState,
     onEngineConfigChange: (EngineConfig) -> Unit,
     onClassicModeChange: (Boolean) -> Unit,
+    onAllowLandscapeChange: (Boolean) -> Unit,
     onRequestOverlayPermission: () -> Unit,
     onRequestVpnPermission: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
@@ -198,6 +199,13 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.classic_mode_desc),
                     checked = prefs.classicModeEnabled,
                     onCheckedChange = onClassicModeChange
+                )
+                HorizontalDivider(color = BorderSubtle)
+                EngineToggleRow(
+                    title = "Permitir tela deitada",
+                    subtitle = "Ativa ou desativa a rotação horizontal do aplicativo",
+                    checked = prefs.allowLandscape,
+                    onCheckedChange = onAllowLandscapeChange
                 )
             }
         }

@@ -309,6 +309,18 @@ fun findClassicServerById(id: String): ClassicServerItem {
     return allFlat.firstOrNull { it.id == id } ?: ClassicQuickServers.first()
 }
 
+fun pickRandomClassicServer(): ClassicServerItem {
+    val pool = buildList {
+        addAll(ClassicQuickServers.filter { !it.isAuto && it.isFree })
+        ClassicAllLocationGroups.forEach { (_, groups) ->
+            groups.forEach { g ->
+                addAll(g.cities.filter { it.isFree })
+            }
+        }
+    }.distinctBy { it.id }
+    return pool.randomOrNull() ?: ClassicQuickServers.first { !it.isAuto }
+}
+
 fun formatClassicServerChipLabel(item: ClassicServerItem): String {
     if (item.isAuto) return "Servidor mais rápido"
     val cleanCity = item.city
@@ -668,7 +680,7 @@ fun ClassicServerListScreen(
                     item(key = "header_multihop") {
                         SpecialTabBanner(
                             title = "Servidores MultiHop",
-                            subtitle = "Roteamento em duplo salto (demonstração local)",
+                            subtitle = "Roteamento em duplo salto",
                             icon = { Icon(Icons.Outlined.Route, contentDescription = null, tint = ServerOrange, modifier = Modifier.size(22.dp)) }
                         )
                     }
@@ -697,7 +709,7 @@ fun ClassicServerListScreen(
                     item(key = "header_static_ip") {
                         SpecialTabBanner(
                             title = "Servidores com IP Estático",
-                            subtitle = "Endereços dedicados (demonstração local)",
+                            subtitle = "Endereços dedicados",
                             icon = { Icon(Icons.Outlined.VpnKey, contentDescription = null, tint = ServerOrange, modifier = Modifier.size(22.dp)) }
                         )
                     }

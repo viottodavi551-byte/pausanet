@@ -1,7 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,14 +10,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,11 +29,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.Wifi
-import com.example.ui.components.ClassicCrownIcon
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -45,27 +44,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-private val PromoIndigoTop = Color(0xFF283174)
-private val PromoIndigoMain = Color(0xFF4353AF)
-private val PromoIndigoButton = Color(0xFF5363C4)
+private val PromoIndigoTop = Color(0xFF333D97)
+private val PromoIndigoButton = Color(0xFF5A6BC8)
 private val PromoOrange = Color(0xFFFF7A3D)
-private val PromoOrangeSelected = Color(0xFFFF6629)
-private val PromoOrangeSoft = Color(0xFFFF9866)
+private val PromoOrangeSelected = Color(0xFFFF6E31)
+private val PromoOrangeSoft = Color(0xFFFF9561)
 private val PromoYellowBadge = Color(0xFFFFE14D)
-private val PromoInk = Color(0xFF2B2F3A)
-private val PromoMuted = Color(0xFF7B8190)
+private val PromoInk = Color(0xFF3A3F4B)
+private val PromoMuted = Color(0xFF8A909E)
 
 @Composable
 fun ClassicPostConnectPromo(
@@ -87,135 +83,36 @@ fun ClassicPostConnectPromo(
     }
 
     Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
             .background(Color.White)
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
     ) {
-        // Upper Indigo Illustration Banner (clean original geometric shapes — NO rabbit mascot)
+        // Upper Indigo Illustration Banner showing 100% of the artwork (no crop!)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(258.dp)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(PromoIndigoTop, PromoIndigoMain)
-                    )
-                )
+                .background(PromoIndigoTop)
         ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val w = size.width
-                val h = size.height
-
-                // Soft decorative speed arcs
-                drawCircle(
-                    color = Color(0xFF5C6ED1).copy(alpha = 0.25f),
-                    radius = w * 0.44f,
-                    center = Offset(w * 0.50f, h * 0.56f)
-                )
-                drawCircle(
-                    color = Color(0xFF7A8BEA).copy(alpha = 0.18f),
-                    radius = w * 0.28f,
-                    center = Offset(w * 0.50f, h * 0.52f)
-                )
-                // Soft sky cloud dots
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.22f),
-                    radius = 22.dp.toPx(),
-                    center = Offset(w * 0.16f, h * 0.30f)
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.18f),
-                    radius = 16.dp.toPx(),
-                    center = Offset(w * 0.23f, h * 0.31f)
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.20f),
-                    radius = 20.dp.toPx(),
-                    center = Offset(w * 0.72f, h * 0.22f)
-                )
-                // White bottom convex arc cutting cleanly into white lower card
-                val whiteCurve = Path().apply {
-                    moveTo(0f, h * 0.88f)
-                    quadraticTo(w * 0.5f, h * 1.03f, w, h * 0.88f)
-                    lineTo(w, h)
-                    lineTo(0f, h)
-                    close()
-                }
-                drawPath(whiteCurve, color = Color.White)
-            }
-
-            // Original geometric badge composition (crown, shield, wifi, sparkles, pause-bolt emblem)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(22.dp),
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(top = 18.dp)
+                    .fillMaxWidth()
+                    .statusBarsPadding()
             ) {
-                Box(
-                    contentAlignment = Alignment.Center,
+                Image(
+                    painter = painterResource(id = R.drawable.promo_banner),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.BottomCenter,
                     modifier = Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(PromoYellowBadge.copy(alpha = 0.22f))
-                ) {
-                    ClassicCrownIcon(
-                        color = PromoYellowBadge,
-                        filled = true,
-                        size = 34.dp
-                    )
-                }
-
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(92.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.16f))
-                        .border(2.dp, Color.White.copy(alpha = 0.35f), CircleShape)
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Bolt,
-                        contentDescription = null,
-                        tint = PromoOrange,
-                        modifier = Modifier.size(48.dp)
-                    )
-                }
-
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF16A34A).copy(alpha = 0.24f))
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Shield,
-                        contentDescription = null,
-                        tint = Color(0xFF4ADE80),
-                        modifier = Modifier.size(32.dp)
-                    )
-                }
+                        .fillMaxWidth()
+                        .heightIn(max = 310.dp)
+                        .aspectRatio(493f / 303f)
+                )
             }
-
-            Icon(
-                imageVector = Icons.Outlined.Star,
-                contentDescription = null,
-                tint = PromoYellowBadge,
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(start = 42.dp, bottom = 52.dp)
-                    .size(20.dp)
-            )
-            Icon(
-                imageVector = Icons.Outlined.Wifi,
-                contentDescription = null,
-                tint = Color(0xFF7DD3FC),
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 44.dp, bottom = 54.dp)
-                    .size(22.dp)
-            )
 
             // Close button (48dp touch target)
             IconButton(
@@ -223,13 +120,13 @@ fun ClassicPostConnectPromo(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .statusBarsPadding()
-                    .padding(top = 8.dp, end = 8.dp)
+                    .padding(top = 6.dp, end = 6.dp)
                     .testTag("classic_promo_close_button")
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(30.dp)
                         .clip(CircleShape)
                         .background(Color.White.copy(alpha = 0.25f))
                 ) {
@@ -237,30 +134,27 @@ fun ClassicPostConnectPromo(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "Fechar",
                         tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(16.dp)
                     )
                 }
             }
         }
 
-        // Scrollable lower white body
+        // Lower white body matching photo 2 balanced spacing
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
+                .widthIn(max = 460.dp)
                 .padding(horizontal = 24.dp)
-                .navigationBarsPadding()
         ) {
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(48.dp))
 
             // Benefits list with orange checkmarks
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .wrapContentWidth()
             ) {
                 benefits.forEach { text ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -274,8 +168,8 @@ fun ClassicPostConnectPromo(
                         Text(
                             text = text,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 15.sp
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 16.sp
                             ),
                             color = PromoInk
                         )
@@ -283,7 +177,7 @@ fun ClassicPostConnectPromo(
                 }
             }
 
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(64.dp))
 
             // Option 1: 1 MÊS
             PromoPlanPill(
@@ -321,7 +215,7 @@ fun ClassicPostConnectPromo(
                 shape = RoundedCornerShape(999.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(54.dp)
+                    .height(56.dp)
                     .testTag("classic_promo_cta_button")
             ) {
                 Text(
@@ -346,20 +240,7 @@ fun ClassicPostConnectPromo(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(22.dp))
-
-            // Honest local demo disclaimer (replacing scribbled-out Google Play billing line)
-            Text(
-                text = stringResource(R.string.classic_gold_disclaimer),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp
-                ),
-                color = PromoMuted.copy(alpha = 0.85f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-            )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(28.dp))
         }
     }
 }

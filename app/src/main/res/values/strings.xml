@@ -141,8 +141,8 @@
     <string name="classic_drawer_stats">Estatístico</string>
     <string name="classic_drawer_split_tunnel">Tunelamento Dividido</string>
     <string name="classic_server_location_title">Localização do servidor</string>
-    <string name="classic_gold_disclaimer">Interface demonstrativa local. Nenhuma cobrança é realizada.</string>
-    <string name="classic_stats_demo_banner">Esta tela é demonstrativa. As métricas exibidas refletem apenas a sessão local ativa neste aparelho, sem envio para servidores externos.</string>
+    <string name="classic_gold_disclaimer"></string>
+    <string name="classic_stats_demo_banner">As métricas exibidas refletem apenas a sessão local ativa neste aparelho, sem envio para servidores externos.</string>
     <string name="classic_gold_toast">Tu eres premium</string>
     <string name="cd_open_drawer">Abrir menu</string>
     <string name="cd_switch_classic">Ativar Modo Clássico</string>

@@ -184,8 +184,23 @@ fun ClassicModeScreen(
         }
     }
 
-    val selectedServer = remember(prefs.classicSelectedServerId) {
-        findClassicServerById(prefs.classicSelectedServerId)
+    var sessionAutoServer by remember { mutableStateOf<ClassicServerItem?>(null) }
+    LaunchedEffect(phase, prefs.classicSelectedServerId) {
+        if (prefs.classicSelectedServerId == "auto" && phase != ClassicConnectionPhase.IDLE) {
+            if (sessionAutoServer == null) {
+                sessionAutoServer = pickRandomClassicServer()
+            }
+        } else if (phase == ClassicConnectionPhase.IDLE) {
+            sessionAutoServer = null
+        }
+    }
+
+    val selectedServer = remember(prefs.classicSelectedServerId, sessionAutoServer, phase) {
+        if (prefs.classicSelectedServerId == "auto" && phase != ClassicConnectionPhase.IDLE) {
+            sessionAutoServer ?: pickRandomClassicServer()
+        } else {
+            findClassicServerById(prefs.classicSelectedServerId)
+        }
     }
 
     BackHandler(enabled = drawerState.isOpen) {
@@ -435,6 +450,11 @@ fun ClassicModeScreen(
                     selectedServerId = prefs.classicSelectedServerId,
                     favoriteServerIds = prefs.classicFavoriteServerIds,
                     onSelectServer = { item ->
+                        if (item.isAuto) {
+                            sessionAutoServer = pickRandomClassicServer()
+                        } else {
+                            sessionAutoServer = null
+                        }
                         onSelectServer(item.id)
                         showServerList = false
                         // Immediately request local VPN standby connection WITHOUT floating bubble
@@ -691,8 +711,8 @@ private fun ClassicDisconnectedHome(
             val crestRatio = 0.675f
             val crestY = maxHeight * crestRatio
             val rabbitSize = 112.dp
-            // Rabbit foot ends at y=92/100 inside ClassicRabbitIcon, leaving ~8% bottom padding
-            val rabbitBottomPad = rabbitSize * 0.08f
+            // Standing rabbit PNG is cropped tightly with minimal transparent bottom padding
+            val rabbitBottomPad = rabbitSize * 0.02f
 
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawRect(color = Color.White)

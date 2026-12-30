@@ -333,13 +333,13 @@ fun ClassicConnectedDashboard(
                 // Resting reclining rabbit icon inside shield
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(110.dp)
+                    modifier = Modifier.size(width = 148.dp, height = 96.dp)
                 ) {
                     ClassicRabbitIcon(
                         color = Color(0xFFFF7A45),
                         pose = ClassicRabbitPose.RESTING,
                         cutoutColor = Color(0xFF3A4696),
-                        size = 110.dp
+                        size = 148.dp
                     )
                 }
 
@@ -438,51 +438,6 @@ fun ClassicConnectedDashboard(
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // 5-star rating card
-        Surface(
-            color = Color.White,
-            shape = RoundedCornerShape(14.dp),
-            shadowElevation = 1.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 18.dp)
-            ) {
-                Text(
-                    text = "Se você gostou, por favor, nos avalie com 5 estrelas.",
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                        lineHeight = 21.sp
-                    ),
-                    color = ConnInk,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (star in 1..5) {
-                        val filled = star <= selectedStars
-                        IconButton(
-                            onClick = { selectedStars = star },
-                            modifier = Modifier.testTag("classic_rate_star_$star")
-                        ) {
-                            Icon(
-                                imageVector = if (filled) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                                contentDescription = "$star estrelas",
-                                tint = if (filled) ConnOrange else Color(0xFFB5BAC5),
-                                modifier = Modifier.size(30.dp)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
         Spacer(modifier = Modifier.height(22.dp))
 
         // "Ferramentas Rápidas" header
@@ -496,53 +451,7 @@ fun ClassicConnectedDashboard(
             modifier = Modifier.padding(horizontal = 20.dp)
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Countdown banner ("Apenas 24 horas" demo -> opens Gold Plan)
-        Surface(
-            color = ConnOfferBg,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .border(1.dp, Color(0xFFFFE5B8), RoundedCornerShape(14.dp))
-                .clip(RoundedCornerShape(14.dp))
-                .clickable(onClick = onOpenOffer)
-                .testTag("classic_offer_banner")
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
-            ) {
-                ClassicDiscountTagIcon()
-                Spacer(modifier = Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Apenas 24 horas • demo",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 15.sp
-                        ),
-                        color = ConnInk
-                    )
-                    Text(
-                        text = "Termina em ${formatDurationHms(offerRemainingSec * 1000L)}",
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 13.sp
-                        ),
-                        color = Color(0xFFE07A22)
-                    )
-                }
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                    contentDescription = "Ver Gold Plan",
-                    tint = ConnMuted
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Side-by-side quick tools: Estatístico | Tunelamento Dividido
         Row(
@@ -553,7 +462,7 @@ fun ClassicConnectedDashboard(
         ) {
             QuickToolCard(
                 title = "Estatístico",
-                subtitle = "Veja como a VPN o protege\n>",
+                subtitle = "Veja como a VPN o protege >",
                 icon = Icons.Filled.VerifiedUser,
                 iconTint = ConnGreen,
                 iconBg = Color(0xFFE8F8EE),
@@ -563,7 +472,7 @@ fun ClassicConnectedDashboard(
             )
             QuickToolCard(
                 title = "Tunelamento Dividido",
-                subtitle = "Escolha quais as aplicações que usam a VPN",
+                subtitle = "Escolha quais as aplicações que usam a VPN >",
                 icon = Icons.Outlined.FilterAlt,
                 iconTint = ConnOrange,
                 iconBg = Color(0xFFFFEFEA),

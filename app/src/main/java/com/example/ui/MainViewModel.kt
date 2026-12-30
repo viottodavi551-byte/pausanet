@@ -178,6 +178,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { repo.setClassicModeEnabled(enabled) }
     }
 
+    fun setAllowLandscape(enabled: Boolean) {
+        viewModelScope.launch { repo.setAllowLandscape(enabled) }
+    }
+
     fun setClassicSelectedServer(serverId: String) {
         viewModelScope.launch { repo.setClassicSelectedServerId(serverId) }
     }
