@@ -325,3 +325,84 @@ fun ClassicRabbitIcon(
     }
 }
 
+/**
+ * Diagonal carrot silhouette icon (leaves pointing top-right, tip bottom-left)
+ * for the Classic Mode circular orange connect button.
+ */
+@Composable
+fun ClassicCarrotIcon(
+    color: Color = Color.White,
+    cutoutColor: Color = Color(0xFFFF6A3D),
+    size: Dp = 40.dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(
+        modifier = modifier
+            .size(size)
+            .rotate(45f)
+    ) {
+        val sx = this.size.width / 100f
+        val sy = this.size.height / 100f
+
+        // Center leaf
+        val leafMid = Path().apply {
+            moveTo(50f * sx, 31f * sy)
+            cubicTo(46f * sx, 22f * sy, 46f * sx, 12f * sy, 50f * sx, 10f * sy)
+            cubicTo(54f * sx, 12f * sy, 54f * sx, 22f * sy, 50f * sx, 31f * sy)
+            close()
+        }
+        // Left leaf
+        val leafLeft = Path().apply {
+            moveTo(48f * sx, 31f * sy)
+            cubicTo(41f * sx, 26f * sy, 33f * sx, 19f * sy, 34f * sx, 15f * sy)
+            cubicTo(36f * sx, 12f * sy, 43f * sx, 19f * sy, 48f * sx, 31f * sy)
+            close()
+        }
+        // Right leaf
+        val leafRight = Path().apply {
+            moveTo(52f * sx, 31f * sy)
+            cubicTo(59f * sx, 26f * sy, 67f * sx, 19f * sy, 66f * sx, 15f * sy)
+            cubicTo(64f * sx, 12f * sy, 57f * sx, 19f * sy, 52f * sx, 31f * sy)
+            close()
+        }
+        // Carrot body
+        val body = Path().apply {
+            moveTo(50f * sx, 88f * sy)
+            cubicTo(47f * sx, 88f * sy, 41f * sx, 68f * sy, 37f * sx, 50f * sy)
+            cubicTo(35f * sx, 40f * sy, 41f * sx, 34f * sy, 50f * sx, 34f * sy)
+            cubicTo(59f * sx, 34f * sy, 65f * sx, 40f * sy, 63f * sx, 50f * sy)
+            cubicTo(59f * sx, 68f * sy, 53f * sx, 88f * sy, 50f * sx, 88f * sy)
+            close()
+        }
+
+        drawPath(path = leafLeft, color = color, style = Fill)
+        drawPath(path = leafMid, color = color, style = Fill)
+        drawPath(path = leafRight, color = color, style = Fill)
+        drawPath(path = body, color = color, style = Fill)
+
+        val grooveStroke = 3.8f * sx
+        drawLine(
+            color = cutoutColor,
+            start = Offset(38f * sx, 48f * sy),
+            end = Offset(49f * sx, 48f * sy),
+            strokeWidth = grooveStroke,
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = cutoutColor,
+            start = Offset(50f * sx, 58f * sy),
+            end = Offset(60f * sx, 58f * sy),
+            strokeWidth = grooveStroke,
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = cutoutColor,
+            start = Offset(43f * sx, 69f * sy),
+            end = Offset(51f * sx, 69f * sy),
+            strokeWidth = grooveStroke,
+            cap = StrokeCap.Round
+        )
+    }
+}
+
+

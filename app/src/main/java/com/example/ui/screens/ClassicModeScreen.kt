@@ -16,6 +16,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -46,6 +48,7 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.ThumbUp
+import com.example.ui.components.ClassicCarrotIcon
 import com.example.ui.components.ClassicCrownIcon
 import com.example.ui.components.ClassicRabbitIcon
 import com.example.ui.components.ClassicRabbitPose
@@ -676,22 +679,29 @@ private fun ClassicDisconnectedHome(
             }
         }
 
-        // White Hero + Curved Indigo Bottom Panel
-        Box(
+        // White Hero + Curved Indigo Bottom Panel matching reference proportions
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
         ) {
+            val crestRatio = 0.675f
+            val crestY = maxHeight * crestRatio
+            val rabbitSize = 112.dp
+            // Rabbit foot ends at y=92/100 inside ClassicRabbitIcon, leaving ~8% bottom padding
+            val rabbitBottomPad = rabbitSize * 0.08f
+
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawRect(color = Color.White)
-                val curveTopY = size.height * 0.50f
+                val apexY = size.height * crestRatio
+                val edgeDrop = 34.dp.toPx()
                 val curvePath = Path().apply {
-                    moveTo(0f, curveTopY + 26.dp.toPx())
+                    moveTo(0f, apexY + edgeDrop)
                     quadraticTo(
                         size.width / 2f,
-                        curveTopY - 32.dp.toPx(),
+                        apexY - edgeDrop,
                         size.width,
-                        curveTopY + 26.dp.toPx()
+                        apexY + edgeDrop
                     )
                     lineTo(size.width, size.height)
                     lineTo(0f, size.height)
@@ -701,63 +711,66 @@ private fun ClassicDisconnectedHome(
                     path = curvePath,
                     brush = Brush.verticalGradient(
                         colors = listOf(ClassicIndigo, ClassicIndigoDeep),
-                        startY = curveTopY,
+                        startY = apexY - edgeDrop,
                         endY = size.height
                     )
                 )
             }
 
+            // "Toque para ligar" speech bubble + sitting rabbit resting flush on the indigo dome crest
+            Box(
+                contentAlignment = Alignment.BottomCenter,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .height(crestY + rabbitBottomPad)
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Surface(
+                        color = ClassicOrangeSoft.copy(alpha = 0.90f),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.classic_tap_connect),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 9.dp)
+                        )
+                    }
+                    Canvas(modifier = Modifier.size(width = 14.dp, height = 8.dp)) {
+                        val tri = Path().apply {
+                            moveTo(0f, 0f)
+                            lineTo(size.width, 0f)
+                            lineTo(size.width / 2f, size.height)
+                            close()
+                        }
+                        drawPath(path = tri, color = ClassicOrangeSoft.copy(alpha = 0.90f))
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(rabbitSize)
+                            .clickable(onClick = onConnect)
+                    ) {
+                        ClassicRabbitIcon(
+                            color = ClassicOrange,
+                            pose = ClassicRabbitPose.SITTING,
+                            size = rabbitSize
+                        )
+                    }
+                }
+            }
+
+            // Server selector + circular orange carrot connect button positioned right below the curve crest
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 84.dp)
-            ) {
-                Surface(
-                    color = ClassicOrangeSoft.copy(alpha = 0.65f),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.classic_tap_connect),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = ClassicOrange,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
-                    )
-                }
-                Canvas(modifier = Modifier.size(width = 16.dp, height = 9.dp)) {
-                    val tri = Path().apply {
-                        moveTo(0f, 0f)
-                        lineTo(size.width, 0f)
-                        lineTo(size.width / 2f, size.height)
-                        close()
-                    }
-                    drawPath(path = tri, color = ClassicOrangeSoft.copy(alpha = 0.65f))
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(116.dp)
-                        .clip(CircleShape)
-                        .clickable(onClick = onConnect)
-                ) {
-                    ClassicRabbitIcon(
-                        color = ClassicOrange,
-                        pose = ClassicRabbitPose.SITTING,
-                        size = 104.dp
-                    )
-                }
-            }
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
+                    .padding(top = crestY + 32.dp)
                     .navigationBarsPadding()
-                    .padding(bottom = 78.dp)
             ) {
                 // Country flag badge + "London (GB) >" (or bolt + "Servidor mais rápido >" on auto)
                 Row(
@@ -765,7 +778,7 @@ private fun ClassicDisconnectedHome(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
                         .clickable(onClick = onOpenServerList)
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
                         .testTag("classic_fastest_server_button")
                 ) {
                     if (selectedServer.isAuto) {
@@ -773,15 +786,15 @@ private fun ClassicDisconnectedHome(
                             imageVector = Icons.Outlined.Bolt,
                             contentDescription = null,
                             tint = Color.White,
-                            modifier = Modifier.size(22.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     } else {
-                        CircularFlagBadge(flagCode = selectedServer.flagCode, sizeDp = 24)
+                        CircularFlagBadge(flagCode = selectedServer.flagCode, sizeDp = 22)
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = formatClassicServerChipLabel(selectedServer),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -791,11 +804,11 @@ private fun ClassicDisconnectedHome(
                         imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                         contentDescription = null,
                         tint = Color.White.copy(alpha = 0.85f),
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(26.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 val infinite = rememberInfiniteTransition(label = "pulse")
                 val pulseScale by infinite.animateFloat(
@@ -810,40 +823,32 @@ private fun ClassicDisconnectedHome(
 
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(104.dp)
+                    modifier = Modifier.size(92.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(86.dp)
+                            .size(80.dp)
                             .scale(pulseScale)
                             .clip(CircleShape)
-                            .background(ClassicOrange.copy(alpha = 0.16f))
+                            .background(ClassicOrange.copy(alpha = 0.18f))
                     )
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(76.dp)
-                            .shadow(8.dp, CircleShape)
+                            .size(72.dp)
+                            .shadow(6.dp, CircleShape)
                             .clip(CircleShape)
                             .background(ClassicOrange)
                             .clickable(onClick = onConnect)
                             .testTag("classic_connect_button")
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Bolt,
-                            contentDescription = "Ligar",
-                            tint = Color.White,
-                            modifier = Modifier.size(34.dp)
+                        ClassicCarrotIcon(
+                            color = Color.White,
+                            cutoutColor = ClassicOrange,
+                            size = 42.dp
                         )
                     }
                 }
-
-                Spacer(modifier = Modifier.height(14.dp))
-                Text(
-                    text = "Conexão local em espera • sem bolha flutuante",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.78f)
-                )
             }
         }
     }

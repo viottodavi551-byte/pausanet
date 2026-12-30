@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -107,22 +108,28 @@ fun ClassicConnectingView(
         label = "connecting_scale"
     )
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(Color.White)
     ) {
+        val crestRatio = 0.60f
+        val crestY = maxHeight * crestRatio
+        val edgeDrop = 34.dp
+        val rabbitSize = 112.dp
+
         // White top + curved indigo bottom panel
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawRect(color = Color.White)
-            val curveTopY = size.height * 0.50f
+            val apexY = size.height * crestRatio
+            val dropPx = edgeDrop.toPx()
             val curvePath = Path().apply {
-                moveTo(0f, curveTopY + 26.dp.toPx())
+                moveTo(0f, apexY + dropPx)
                 quadraticTo(
                     size.width / 2f,
-                    curveTopY - 32.dp.toPx(),
+                    apexY - dropPx,
                     size.width,
-                    curveTopY + 26.dp.toPx()
+                    apexY + dropPx
                 )
                 lineTo(size.width, size.height)
                 lineTo(0f, size.height)
@@ -132,7 +139,7 @@ fun ClassicConnectingView(
                 path = curvePath,
                 brush = Brush.verticalGradient(
                     colors = listOf(ConnIndigo, ConnIndigoDeep),
-                    startY = curveTopY,
+                    startY = apexY - dropPx,
                     endY = size.height
                 )
             )
@@ -160,45 +167,44 @@ fun ClassicConnectingView(
             )
         }
 
-        // Center animated running rabbit icon
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+        // Animated running rabbit right above the dome crest
+        Box(
+            contentAlignment = Alignment.BottomCenter,
             modifier = Modifier
-                .align(Alignment.Center)
-                .padding(top = 24.dp)
+                .align(Alignment.TopCenter)
+                .height(crestY + rabbitSize * 0.16f)
         ) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(104.dp)
+                    .size(rabbitSize)
                     .scale(pulse)
             ) {
                 ClassicRabbitIcon(
                     color = ConnOrange,
                     pose = ClassicRabbitPose.RUNNING,
-                    size = 94.dp
+                    size = rabbitSize
                 )
             }
+        }
 
-            Spacer(modifier = Modifier.height(64.dp))
-
-            // Horizontal orange progress bar across the indigo panel
+        // Horizontal orange progress bar inside the indigo panel below the crest
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = crestY + 56.dp, start = 36.dp, end = 36.dp)
+                .fillMaxWidth()
+                .height(8.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(Color.White.copy(alpha = 0.90f))
+        ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 36.dp)
+                    .fillMaxWidth(progress.coerceIn(0.06f, 1f))
                     .height(8.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(Color.White.copy(alpha = 0.90f))
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress.coerceIn(0.06f, 1f))
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(ConnOrange)
-                )
-            }
+                    .background(ConnOrange)
+            )
         }
     }
 }
