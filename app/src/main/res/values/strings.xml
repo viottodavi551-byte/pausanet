@@ -1,0 +1,151 @@
+<resources>
+    <string name="app_name">PausaNet</string>
+    <string name="tab_home">Início</string>
+    <string name="tab_profiles">Perfis</string>
+    <string name="tab_settings">Configurações</string>
+
+    <string name="status_ready">Pronta</string>
+    <string name="status_active">Ativa</string>
+    <string name="status_paused">Pausada</string>
+    <string name="status_starting">Iniciando</string>
+
+    <string name="mode_basic">Conexão básica</string>
+    <string name="mode_timed">Pausa temporizada</string>
+    <string name="mode_manual">Somente manual</string>
+
+    <string name="selected_apps">Apps selecionados</string>
+    <string name="select_apps_hint">Escolha um ou mais apps para controlar com o botão flutuante</string>
+    <string name="pick_apps_title">Escolher aplicativos</string>
+    <string name="search_apps_hint">Buscar aplicativo...</string>
+    <string name="no_apps_found">Nenhum aplicativo encontrado</string>
+    <string name="done">Concluir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+    <string name="apply">Aplicar</string>
+
+    <string name="action_start">Iniciar</string>
+    <string name="action_stop">Parar serviço</string>
+    <string name="action_pause">Pausar agora</string>
+    <string name="action_resume">Retomar</string>
+
+    <string name="utilities">Utilitários</string>
+    <string name="util_advanced_customization">Personalização avançada</string>
+    <string name="util_floating_button">Botão flutuante</string>
+    <string name="util_quick_activation">Ativação rápida</string>
+    <string name="util_shake_phone">Agitar telefone</string>
+    <string name="util_notification_control">Notificação rápida</string>
+    <string name="util_display">Utilitários de exibição</string>
+    <string name="util_crosshair">Mira</string>
+
+    <string name="quick_activation_help_title">Como funciona a ativação rápida</string>
+    <string name="quick_activation_help_body">Você pode pausar ou retomar a conexão dos apps escolhidos mesmo fora do PausaNet:\n\n• Agitar telefone: usa o acelerômetro do aparelho para alternar a pausa com um movimento firme.\n\n• Notificação rápida: adiciona um botão direto na barra de notificações.\n\nEvitamos interceptar o botão de volume em segundo plano para não exigir serviço de acessibilidade intrusivo.</string>
+
+    <string name="custom_bubble_title">Personalizar botão flutuante</string>
+    <string name="custom_bubble_size">Tamanho</string>
+    <string name="custom_bubble_opacity">Opacidade</string>
+    <string name="custom_bubble_snap">Encaixar na borda automaticamente</string>
+    <string name="custom_bubble_show_icon">Mostrar ícone do app na borda</string>
+    <string name="custom_bubble_pause_color">Cor quando pausado</string>
+    <string name="custom_bubble_timer">Retomada automática</string>
+
+    <string name="custom_crosshair_title">Configurar mira</string>
+    <string name="custom_crosshair_enable">Exibir mira sobre a tela</string>
+    <string name="custom_crosshair_size">Tamanho</string>
+    <string name="custom_crosshair_thickness">Espessura</string>
+    <string name="custom_crosshair_color">Cor</string>
+
+    <string name="preview_hint_idle">Arraste ou toque para testar o botão</string>
+    <string name="preview_hint_running">Serviço ativo • toque na bolha para pausar</string>
+    <string name="preview_hint_paused">Conexão pausada para os apps selecionados</string>
+
+    <string name="perm_dialog_title">Permissão necessária</string>
+    <string name="perm_overlay_title">Sobrepor a outros apps</string>
+    <string name="perm_overlay_desc">Permite exibir o botão flutuante sobre jogos e outros aplicativos.</string>
+    <string name="perm_vpn_title">VPN local do Android</string>
+    <string name="perm_vpn_desc">Cria um túnel 100% local apenas para pausar os apps escolhidos. Nenhum dado sai do aparelho.</string>
+    <string name="perm_notif_title">Notificações do serviço</string>
+    <string name="perm_notif_desc">Mostra o status ativo e o botão rápido de pausar ou retomar.</string>
+    <string name="perm_grant">Permitir</string>
+    <string name="perm_granted">Concedida</string>
+    <string name="perm_pending">Pendente</string>
+
+    <string name="profiles_title">Perfis salvos</string>
+    <string name="profiles_empty">Nenhum perfil salvo ainda. Salve a configuração atual para alternar rapidamente entre apps e estilos.</string>
+    <string name="profile_save_current">Salvar atual</string>
+    <string name="profile_name_hint">Nome do perfil (ex.: Jogo rápido)</string>
+    <string name="history_title">Histórico recente</string>
+    <string name="history_empty">Nenhuma pausa registrada ainda. Quando você pausar um app, o registro aparece aqui.</string>
+    <string name="history_clear">Limpar</string>
+
+    <string name="settings_permissions">Permissões do sistema</string>
+    <string name="settings_triggers">Gatilhos e comportamento</string>
+    <string name="settings_shake_sensitivity">Sensibilidade ao agitar</string>
+    <string name="settings_default_timer">Tempo padrão de auto-retomada</string>
+    <string name="settings_privacy_title">Privacidade da VPN local</string>
+    <string name="settings_privacy_body">O PausaNet nunca envia seu tráfego para servidores externos. Quando um app está normal, ele usa sua internet diretamente sem passar por túnel. Apenas quando você pausa, o tráfego daquele app específico é descartado localmente no dispositivo.</string>
+    <string name="settings_battery_opt">Evitar encerramento em segundo plano</string>
+    <string name="settings_battery_desc">Abrir ajustes de bateria do sistema</string>
+    <string name="settings_reset">Restaurar padrões</string>
+    <string name="settings_reset_confirm">Restaurar todas as configurações visuais e preferências para o padrão?</string>
+
+    <string name="notif_channel_name">Controle PausaNet</string>
+    <string name="notif_channel_desc">Mantém o botão flutuante e a VPN local ativos com controle rápido.</string>
+    <string name="notif_title_active">PausaNet ativo</string>
+    <string name="notif_title_paused">Conexão pausada</string>
+
+    <string name="cd_app_logo">Logo do PausaNet</string>
+    <string name="cd_edit_apps">Editar aplicativos selecionados</string>
+    <string name="cd_remove_app">Remover aplicativo</string>
+    <string name="cd_help_quick_activation">Ajuda sobre ativação rápida</string>
+    <string name="cd_floating_preview">Prévia interativa do botão flutuante</string>
+    <string name="cd_open_app">Abrir aplicativo</string>
+    <string name="cd_close_search">Limpar busca</string>
+
+    <string name="util_rules_up_down">Regras UP/DOWN</string>
+    <string name="util_dual_buttons">2 botões</string>
+    <string name="rules_sheet_title">Regras de Upload e Download</string>
+    <string name="rules_upload_title">Upload (Envio ▲)</string>
+    <string name="rules_download_title">Download (Recebimento ▼)</string>
+    <string name="rules_cut_100">Cortar 100% dos pacotes</string>
+    <string name="rules_loss_percent">Perda de pacotes</string>
+    <string name="rules_delay_ms">Atraso extra (ping)</string>
+    <string name="rules_pulse_enable">Pulso liga/desliga</string>
+    <string name="rules_pulse_on">Liberado (ms)</string>
+    <string name="rules_pulse_off">Cortado (ms)</string>
+    <string name="engine_section_title">Motor VPN e Prioridade</string>
+    <string name="engine_high_priority">Prioridade alta da thread</string>
+    <string name="engine_high_priority_desc">Reduz variação de latência durante o encaminhamento local</string>
+    <string name="engine_wifi_lock">Trava Wi-Fi baixa latência</string>
+    <string name="engine_wifi_lock_desc">Mantém o rádio Wi-Fi em resposta rápida enquanto a VPN estiver ativa</string>
+    <string name="engine_dual_buttons">Dois botões flutuantes (UP e DOWN)</string>
+    <string name="engine_dual_buttons_desc">Controla Upload e Download separadamente sobre outros apps</string>
+    <string name="action_pause_up">Pausar UP</string>
+    <string name="action_pause_down">Pausar DOWN</string>
+    <string name="action_resume_all">Liberar tudo</string>
+
+    <string name="engine_pre_warm">Túnel pré-aquecido (0 ms)</string>
+    <string name="engine_pre_warm_desc">Mantém o túnel local pronto para ativar e desativar sem atraso</string>
+    <string name="classic_mode_title">Modo Clássico</string>
+    <string name="classic_mode_desc">Abre o app com visual claro em laranja e azul; volte pelo menu ≡ em Sobre</string>
+    <string name="classic_tap_connect">Toque para ligar</string>
+    <string name="classic_connected">Conectado</string>
+    <string name="classic_fastest_server">Servidor mais rápido</string>
+    <string name="classic_features_title">Recursos PausaNet</string>
+    <string name="classic_about_return">Sobre</string>
+    <string name="classic_drawer_apps">Apps selecionados</string>
+    <string name="classic_drawer_rules">Regras UP/DOWN</string>
+    <string name="classic_drawer_settings">Configurações</string>
+    <string name="classic_drawer_features">Recursos Plus</string>
+    <string name="classic_drawer_server_location">Localização do servidor</string>
+    <string name="classic_drawer_stats">Estatístico</string>
+    <string name="classic_drawer_split_tunnel">Tunelamento Dividido</string>
+    <string name="classic_server_location_title">Localização do servidor</string>
+    <string name="classic_gold_disclaimer">Interface demonstrativa local. Nenhuma cobrança é realizada.</string>
+    <string name="classic_stats_demo_banner">Esta tela é demonstrativa. As métricas exibidas refletem apenas a sessão local ativa neste aparelho, sem envio para servidores externos.</string>
+    <string name="classic_gold_toast">Tu eres premium</string>
+    <string name="cd_open_drawer">Abrir menu</string>
+    <string name="cd_switch_classic">Ativar Modo Clássico</string>
+    <string name="cd_close_gold">Fechar Gold Plan</string>
+    <string name="cd_back">Voltar</string>
+</resources>

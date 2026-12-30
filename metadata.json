@@ -1,0 +1,6 @@
+{
+  "name": "PausaNet",
+  "description": "Controle de pausa de conexão por aplicativo com botão flutuante e VPN 100% local.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
