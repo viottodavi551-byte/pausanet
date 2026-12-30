@@ -309,6 +309,18 @@ fun findClassicServerById(id: String): ClassicServerItem {
     return allFlat.firstOrNull { it.id == id } ?: ClassicQuickServers.first()
 }
 
+fun pickRandomClassicServer(): ClassicServerItem {
+    val pool = buildList {
+        addAll(ClassicQuickServers.filter { !it.isAuto && it.isFree })
+        ClassicAllLocationGroups.forEach { (_, groups) ->
+            groups.forEach { g ->
+                addAll(g.cities.filter { it.isFree })
+            }
+        }
+    }.distinctBy { it.id }
+    return pool.randomOrNull() ?: ClassicQuickServers.first { !it.isAuto }
+}
+
 fun formatClassicServerChipLabel(item: ClassicServerItem): String {
     if (item.isAuto) return "Servidor mais rápido"
     val cleanCity = item.city

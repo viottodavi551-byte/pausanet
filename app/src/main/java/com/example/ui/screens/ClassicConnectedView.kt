@@ -333,13 +333,13 @@ fun ClassicConnectedDashboard(
                 // Resting reclining rabbit icon inside shield
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(110.dp)
+                    modifier = Modifier.size(width = 148.dp, height = 96.dp)
                 ) {
                     ClassicRabbitIcon(
                         color = Color(0xFFFF7A45),
                         pose = ClassicRabbitPose.RESTING,
                         cutoutColor = Color(0xFF3A4696),
-                        size = 110.dp
+                        size = 148.dp
                     )
                 }
 

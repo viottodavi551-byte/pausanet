@@ -184,8 +184,19 @@ fun ClassicModeScreen(
         }
     }
 
-    val selectedServer = remember(prefs.classicSelectedServerId) {
-        findClassicServerById(prefs.classicSelectedServerId)
+    val randomAutoServer = remember { pickRandomClassicServer() }
+    LaunchedEffect(prefs.classicSelectedServerId) {
+        if (prefs.classicSelectedServerId == "auto") {
+            onSelectServer(randomAutoServer.id)
+        }
+    }
+
+    val selectedServer = remember(prefs.classicSelectedServerId, randomAutoServer) {
+        if (prefs.classicSelectedServerId == "auto") {
+            randomAutoServer
+        } else {
+            findClassicServerById(prefs.classicSelectedServerId)
+        }
     }
 
     BackHandler(enabled = drawerState.isOpen) {
@@ -435,7 +446,8 @@ fun ClassicModeScreen(
                     selectedServerId = prefs.classicSelectedServerId,
                     favoriteServerIds = prefs.classicFavoriteServerIds,
                     onSelectServer = { item ->
-                        onSelectServer(item.id)
+                        val resolvedId = if (item.isAuto) pickRandomClassicServer().id else item.id
+                        onSelectServer(resolvedId)
                         showServerList = false
                         // Immediately request local VPN standby connection WITHOUT floating bubble
                         onRequestStandbyConnect()
@@ -691,8 +703,8 @@ private fun ClassicDisconnectedHome(
             val crestRatio = 0.675f
             val crestY = maxHeight * crestRatio
             val rabbitSize = 112.dp
-            // Rabbit foot ends at y=92/100 inside ClassicRabbitIcon, leaving ~8% bottom padding
-            val rabbitBottomPad = rabbitSize * 0.08f
+            // Standing rabbit PNG is cropped tightly with minimal transparent bottom padding
+            val rabbitBottomPad = rabbitSize * 0.02f
 
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawRect(color = Color.White)
