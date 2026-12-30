@@ -259,7 +259,7 @@ fun ClassicStatsScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "${formatBytesCompact(runtime.sessionBytesTransferred)} na sessão local atual (demonstração). O PausaNet mantém o túnel no aparelho.",
+                    text = "${formatBytesCompact(runtime.sessionBytesTransferred)} na sessão local atual (demonstração). O Turbo VPN mantém o túnel no aparelho.",
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = 13.sp,
                         lineHeight = 19.sp

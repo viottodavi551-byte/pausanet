@@ -197,8 +197,9 @@ fun ClassicModeScreen(
         drawerContent = {
             ModalDrawerSheet(
                 drawerContainerColor = Color.White,
+                drawerShape = RoundedCornerShape(0.dp),
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                modifier = Modifier.width(292.dp)
+                modifier = Modifier.fillMaxWidth(0.84f)
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -213,15 +214,24 @@ fun ClassicModeScreen(
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(72.dp)
+                            .size(76.dp)
                             .clip(CircleShape)
-                            .background(Color.White)
+                            .background(Color.White.copy(alpha = 0.25f))
                     ) {
-                        ClassicRabbitIcon(
-                            color = ClassicOrange,
-                            pose = ClassicRabbitPose.RUNNING,
-                            size = 50.dp
-                        )
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(68.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFFFFF5F0))
+                        ) {
+                            ClassicRabbitIcon(
+                                color = Color(0xFFFFA082),
+                                pose = ClassicRabbitPose.EMBLEM,
+                                cutoutColor = Color(0xFFFFF5F0),
+                                size = 54.dp
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.height(14.dp))
                     Surface(
@@ -357,14 +367,7 @@ fun ClassicModeScreen(
                     )
                 }
 
-                Text(
-                    text = "PausaNet • Controle local",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = ClassicMuted,
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(horizontal = 20.dp, vertical = 14.dp)
-                )
+                    Spacer(modifier = Modifier.navigationBarsPadding())
             }
         }
     ) {
@@ -555,7 +558,7 @@ fun ClassicModeScreen(
                     title = { Text("Minha Conta", color = ClassicInk, fontWeight = FontWeight.Bold) },
                     text = {
                         Text(
-                            text = "O PausaNet funciona 100% localmente neste aparelho, sem login, sem cadastro e sem cobranças.",
+                            text = "O Turbo VPN funciona 100% localmente neste aparelho, sem login, sem cadastro e sem cobranças.",
                             color = ClassicMuted
                         )
                     },
@@ -590,7 +593,7 @@ fun ClassicModeScreen(
                 AlertDialog(
                     onDismissRequest = { showRateDialog = false },
                     containerColor = Color.White,
-                    title = { Text("Avalie o PausaNet", color = ClassicInk, fontWeight = FontWeight.Bold) },
+                    title = { Text("Avalie o Turbo VPN", color = ClassicInk, fontWeight = FontWeight.Bold) },
                     text = {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(

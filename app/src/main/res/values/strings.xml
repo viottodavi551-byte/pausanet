@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">PausaNet</string>
+    <string name="app_name">Turbo VPN</string>
     <string name="tab_home">Início</string>
     <string name="tab_profiles">Perfis</string>
     <string name="tab_settings">Configurações</string>
@@ -89,12 +89,12 @@
     <string name="settings_reset">Restaurar padrões</string>
     <string name="settings_reset_confirm">Restaurar todas as configurações visuais e preferências para o padrão?</string>
 
-    <string name="notif_channel_name">Controle PausaNet</string>
+    <string name="notif_channel_name">Controle Turbo VPN</string>
     <string name="notif_channel_desc">Mantém o botão flutuante e a VPN local ativos com controle rápido.</string>
-    <string name="notif_title_active">PausaNet ativo</string>
+    <string name="notif_title_active">Turbo VPN ativo</string>
     <string name="notif_title_paused">Conexão pausada</string>
 
-    <string name="cd_app_logo">Logo do PausaNet</string>
+    <string name="cd_app_logo">Logo do Turbo VPN</string>
     <string name="cd_edit_apps">Editar aplicativos selecionados</string>
     <string name="cd_remove_app">Remover aplicativo</string>
     <string name="cd_help_quick_activation">Ajuda sobre ativação rápida</string>
@@ -131,7 +131,7 @@
     <string name="classic_tap_connect">Toque para ligar</string>
     <string name="classic_connected">Conectado</string>
     <string name="classic_fastest_server">Servidor mais rápido</string>
-    <string name="classic_features_title">Recursos PausaNet</string>
+    <string name="classic_features_title">Recursos Turbo VPN</string>
     <string name="classic_about_return">Sobre</string>
     <string name="classic_drawer_apps">Apps selecionados</string>
     <string name="classic_drawer_rules">Regras UP/DOWN</string>

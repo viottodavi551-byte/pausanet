@@ -139,7 +139,7 @@ fun ClassicSettingsScreen(
             SettingsSwitchRow(
                 icon = Icons.Outlined.Shield,
                 title = "Conexão automática",
-                subtitle = "Mantém o túnel local pré-aquecido (0 ms) no PausaNet",
+                subtitle = "Mantém o túnel local pré-aquecido (0 ms) no Turbo VPN",
                 checked = prefs.engineConfig.preWarmTunnelEnabled,
                 onCheckedChange = onToggleAutoPreWarm,
                 testTag = "classic_settings_auto_connect"
@@ -181,7 +181,7 @@ fun ClassicSettingsScreen(
             SettingsSwitchRow(
                 icon = Icons.Outlined.Notifications,
                 title = "Notificação",
-                subtitle = "Mostrar notificação rápida do PausaNet na barra do sistema",
+                subtitle = "Mostrar notificação rápida do Turbo VPN na barra do sistema",
                 checked = prefs.notificationControlEnabled,
                 onCheckedChange = { onToggleNotificationControl() },
                 testTag = "classic_settings_notification"

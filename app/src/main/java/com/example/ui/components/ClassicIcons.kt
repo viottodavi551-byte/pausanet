@@ -231,97 +231,175 @@ private fun DrawScope.drawSparkle(center: Offset, r: Float, color: Color) {
 enum class ClassicRabbitPose {
     SITTING,
     RUNNING,
-    RESTING
+    RESTING,
+    EMBLEM
 }
 
 /**
  * Clean vector rabbit silhouette icon for Classic Mode states (idle sitting,
- * connecting/drawer running, and connected resting).
+ * connecting running, connected reclining resting, and drawer emblem).
  */
 @Composable
 fun ClassicRabbitIcon(
     color: Color,
     pose: ClassicRabbitPose = ClassicRabbitPose.SITTING,
     size: Dp = 72.dp,
+    cutoutColor: Color = Color(0xFF3A4696),
     modifier: Modifier = Modifier
 ) {
     Canvas(modifier = modifier.size(size)) {
         val sx = this.size.width / 100f
         val sy = this.size.height / 100f
 
-        val path = when (pose) {
-            ClassicRabbitPose.SITTING -> Path().apply {
-                moveTo(43f * sx, 29f * sy)
-                cubicTo(36f * sx, 22f * sy, 31f * sx, 13f * sy, 33f * sx, 11f * sy)
-                cubicTo(35f * sx, 9f * sy, 42f * sx, 15f * sy, 47.5f * sx, 25f * sy)
-                cubicTo(48f * sx, 25f * sy, 48.5f * sx, 24.5f * sy, 49f * sx, 24f * sy)
-                cubicTo(49f * sx, 14f * sy, 52f * sx, 5f * sy, 56f * sx, 6f * sy)
-                cubicTo(59f * sx, 7f * sy, 58f * sx, 17f * sy, 55.5f * sx, 25.5f * sy)
-                cubicTo(61.5f * sx, 26f * sy, 68f * sx, 29f * sy, 72f * sx, 33.5f * sy)
-                cubicTo(74f * sx, 36.5f * sy, 70f * sx, 39f * sy, 65f * sx, 40f * sy)
-                cubicTo(61f * sx, 41f * sy, 59f * sx, 44f * sy, 59f * sx, 47.5f * sy)
-                cubicTo(63f * sx, 52.5f * sy, 67f * sx, 59f * sy, 67f * sx, 66f * sy)
-                cubicTo(67f * sx, 71f * sy, 69.5f * sx, 75f * sy, 66.5f * sx, 77f * sy)
-                cubicTo(64.5f * sx, 78f * sy, 62f * sx, 76f * sy, 61f * sx, 72f * sy)
-                cubicTo(59.5f * sx, 68f * sy, 57f * sx, 67f * sy, 56f * sx, 71f * sy)
-                cubicTo(57f * sx, 77f * sy, 58f * sx, 82f * sy, 57f * sx, 86f * sy)
-                cubicTo(63f * sx, 86f * sy, 71f * sx, 86f * sy, 72f * sx, 89f * sy)
-                cubicTo(73f * sx, 92f * sy, 63f * sx, 92f * sy, 48f * sx, 92f * sy)
-                cubicTo(37f * sx, 92f * sy, 30f * sx, 91f * sy, 28f * sx, 87f * sy)
-                cubicTo(25f * sx, 86f * sy, 20f * sx, 84f * sy, 20f * sx, 79f * sy)
-                cubicTo(20f * sx, 75f * sy, 24f * sx, 73f * sy, 28f * sx, 73f * sy)
-                cubicTo(27f * sx, 61f * sy, 32f * sx, 49f * sy, 40.5f * sx, 41f * sy)
-                cubicTo(43.5f * sx, 38f * sy, 43.5f * sx, 33f * sy, 43f * sx, 29f * sy)
-                close()
+        when (pose) {
+            ClassicRabbitPose.SITTING -> {
+                val path = Path().apply {
+                    moveTo(43f * sx, 29f * sy)
+                    cubicTo(36f * sx, 22f * sy, 31f * sx, 13f * sy, 33f * sx, 11f * sy)
+                    cubicTo(35f * sx, 9f * sy, 42f * sx, 15f * sy, 47.5f * sx, 25f * sy)
+                    cubicTo(48f * sx, 25f * sy, 48.5f * sx, 24.5f * sy, 49f * sx, 24f * sy)
+                    cubicTo(49f * sx, 14f * sy, 52f * sx, 5f * sy, 56f * sx, 6f * sy)
+                    cubicTo(59f * sx, 7f * sy, 58f * sx, 17f * sy, 55.5f * sx, 25.5f * sy)
+                    cubicTo(61.5f * sx, 26f * sy, 68f * sx, 29f * sy, 72f * sx, 33.5f * sy)
+                    cubicTo(74f * sx, 36.5f * sy, 70f * sx, 39f * sy, 65f * sx, 40f * sy)
+                    cubicTo(61f * sx, 41f * sy, 59f * sx, 44f * sy, 59f * sx, 47.5f * sy)
+                    cubicTo(63f * sx, 52.5f * sy, 67f * sx, 59f * sy, 67f * sx, 66f * sy)
+                    cubicTo(67f * sx, 71f * sy, 69.5f * sx, 75f * sy, 66.5f * sx, 77f * sy)
+                    cubicTo(64.5f * sx, 78f * sy, 62f * sx, 76f * sy, 61f * sx, 72f * sy)
+                    cubicTo(59.5f * sx, 68f * sy, 57f * sx, 67f * sy, 56f * sx, 71f * sy)
+                    cubicTo(57f * sx, 77f * sy, 58f * sx, 82f * sy, 57f * sx, 86f * sy)
+                    cubicTo(63f * sx, 86f * sy, 71f * sx, 86f * sy, 72f * sx, 89f * sy)
+                    cubicTo(73f * sx, 92f * sy, 63f * sx, 92f * sy, 48f * sx, 92f * sy)
+                    cubicTo(37f * sx, 92f * sy, 30f * sx, 91f * sy, 28f * sx, 87f * sy)
+                    cubicTo(25f * sx, 86f * sy, 20f * sx, 84f * sy, 20f * sx, 79f * sy)
+                    cubicTo(20f * sx, 75f * sy, 24f * sx, 73f * sy, 28f * sx, 73f * sy)
+                    cubicTo(27f * sx, 61f * sy, 32f * sx, 49f * sy, 40.5f * sx, 41f * sy)
+                    cubicTo(43.5f * sx, 38f * sy, 43.5f * sx, 33f * sy, 43f * sx, 29f * sy)
+                    close()
+                }
+                drawPath(path = path, color = color, style = Fill)
             }
 
-            ClassicRabbitPose.RUNNING -> Path().apply {
-                moveTo(42f * sx, 43f * sy)
-                cubicTo(33f * sx, 46f * sy, 24f * sx, 52f * sy, 19f * sx, 60f * sy)
-                cubicTo(14f * sx, 58f * sy, 11f * sx, 61f * sy, 13f * sx, 65f * sy)
-                cubicTo(14f * sx, 67f * sy, 17f * sx, 68f * sy, 20f * sx, 67f * sy)
-                cubicTo(15f * sx, 73f * sy, 9f * sx, 77f * sy, 4f * sx, 80f * sy)
-                cubicTo(3f * sx, 82f * sy, 7f * sx, 84f * sy, 14f * sx, 81f * sy)
-                cubicTo(22f * sx, 78f * sy, 30f * sx, 74f * sy, 36f * sx, 69f * sy)
-                cubicTo(44f * sx, 63f * sy, 54f * sx, 59f * sy, 62f * sx, 60f * sy)
-                cubicTo(69f * sx, 64f * sy, 78f * sx, 70f * sy, 86f * sx, 73f * sy)
-                cubicTo(90f * sx, 74f * sy, 91f * sx, 71f * sy, 87f * sx, 68f * sy)
-                cubicTo(79f * sx, 62f * sy, 73f * sx, 56f * sy, 69f * sx, 51f * sy)
-                cubicTo(76f * sx, 52f * sy, 85f * sx, 55f * sy, 90f * sx, 53f * sy)
-                cubicTo(93f * sx, 52f * sy, 90f * sx, 48f * sy, 82f * sx, 46f * sy)
-                cubicTo(75f * sx, 44f * sy, 70f * sx, 42f * sy, 69f * sx, 39f * sy)
-                cubicTo(74f * sx, 39f * sy, 80f * sx, 37f * sy, 81f * sx, 33f * sy)
-                cubicTo(81f * sx, 29f * sy, 74f * sx, 25f * sy, 65f * sx, 25f * sy)
-                cubicTo(58f * sx, 25f * sy, 53f * sx, 28f * sy, 50f * sx, 32f * sy)
-                cubicTo(40f * sx, 21f * sy, 26f * sx, 15f * sy, 21f * sx, 18f * sy)
-                cubicTo(19f * sx, 20f * sy, 28f * sx, 28f * sy, 41f * sx, 35f * sy)
-                cubicTo(34f * sx, 34f * sy, 23f * sx, 32f * sy, 21f * sx, 35f * sy)
-                cubicTo(20f * sx, 38f * sy, 30f * sx, 42f * sy, 42f * sx, 43f * sy)
-                close()
+            ClassicRabbitPose.RUNNING -> {
+                val path = Path().apply {
+                    moveTo(42f * sx, 43f * sy)
+                    cubicTo(33f * sx, 46f * sy, 24f * sx, 52f * sy, 19f * sx, 60f * sy)
+                    cubicTo(14f * sx, 58f * sy, 11f * sx, 61f * sy, 13f * sx, 65f * sy)
+                    cubicTo(14f * sx, 67f * sy, 17f * sx, 68f * sy, 20f * sx, 67f * sy)
+                    cubicTo(15f * sx, 73f * sy, 9f * sx, 77f * sy, 4f * sx, 80f * sy)
+                    cubicTo(3f * sx, 82f * sy, 7f * sx, 84f * sy, 14f * sx, 81f * sy)
+                    cubicTo(22f * sx, 78f * sy, 30f * sx, 74f * sy, 36f * sx, 69f * sy)
+                    cubicTo(44f * sx, 63f * sy, 54f * sx, 59f * sy, 62f * sx, 60f * sy)
+                    cubicTo(69f * sx, 64f * sy, 78f * sx, 70f * sy, 86f * sx, 73f * sy)
+                    cubicTo(90f * sx, 74f * sy, 91f * sx, 71f * sy, 87f * sx, 68f * sy)
+                    cubicTo(79f * sx, 62f * sy, 73f * sx, 56f * sy, 69f * sx, 51f * sy)
+                    cubicTo(76f * sx, 52f * sy, 85f * sx, 55f * sy, 90f * sx, 53f * sy)
+                    cubicTo(93f * sx, 52f * sy, 90f * sx, 48f * sy, 82f * sx, 46f * sy)
+                    cubicTo(75f * sx, 44f * sy, 70f * sx, 42f * sy, 69f * sx, 39f * sy)
+                    cubicTo(74f * sx, 39f * sy, 80f * sx, 37f * sy, 81f * sx, 33f * sy)
+                    cubicTo(81f * sx, 29f * sy, 74f * sx, 25f * sy, 65f * sx, 25f * sy)
+                    cubicTo(58f * sx, 25f * sy, 53f * sx, 28f * sy, 50f * sx, 32f * sy)
+                    cubicTo(40f * sx, 21f * sy, 26f * sx, 15f * sy, 21f * sx, 18f * sy)
+                    cubicTo(19f * sx, 20f * sy, 28f * sx, 28f * sy, 41f * sx, 35f * sy)
+                    cubicTo(34f * sx, 34f * sy, 23f * sx, 32f * sy, 21f * sx, 35f * sy)
+                    cubicTo(20f * sx, 38f * sy, 30f * sx, 42f * sy, 42f * sx, 43f * sy)
+                    close()
+                }
+                drawPath(path = path, color = color, style = Fill)
             }
 
-            ClassicRabbitPose.RESTING -> Path().apply {
-                moveTo(48f * sx, 46f * sy)
-                cubicTo(37f * sx, 48f * sy, 27f * sx, 53f * sy, 21f * sx, 61f * sy)
-                cubicTo(16f * sx, 59f * sy, 12f * sx, 63f * sy, 14f * sx, 68f * sy)
-                cubicTo(15f * sx, 72f * sy, 19f * sx, 73f * sy, 23f * sx, 72f * sy)
-                cubicTo(28f * sx, 76f * sy, 40f * sx, 78f * sy, 56f * sx, 78f * sy)
-                cubicTo(69f * sx, 78f * sy, 82f * sx, 77f * sy, 87f * sx, 74f * sy)
-                cubicTo(90f * sx, 72f * sy, 88f * sx, 68f * sy, 82f * sx, 68f * sy)
-                cubicTo(74f * sx, 68f * sy, 68f * sx, 67f * sy, 65f * sx, 63f * sy)
-                cubicTo(64f * sx, 57f * sy, 67f * sx, 51f * sy, 72f * sx, 48f * sy)
-                cubicTo(78f * sx, 48f * sy, 85f * sx, 46f * sy, 86f * sx, 42f * sy)
-                cubicTo(86f * sx, 38f * sy, 79f * sx, 34f * sy, 70f * sx, 34f * sy)
-                cubicTo(64f * sx, 34f * sy, 60f * sx, 36f * sy, 57f * sx, 39f * sy)
-                cubicTo(49f * sx, 27f * sy, 36f * sx, 17f * sy, 32f * sx, 20f * sy)
-                cubicTo(30f * sx, 22f * sy, 38f * sx, 32f * sy, 48f * sx, 41f * sy)
-                cubicTo(40f * sx, 36f * sy, 29f * sx, 32f * sy, 27f * sx, 35f * sy)
-                cubicTo(26f * sx, 38f * sy, 35f * sx, 44f * sy, 48f * sx, 46f * sy)
-                close()
+            ClassicRabbitPose.RESTING -> {
+                val body = Path().apply {
+                    moveTo(41f * sx, 44f * sy)
+                    cubicTo(39f * sx, 38f * sy, 34f * sx, 35f * sy, 30f * sx, 36f * sy)
+                    // Upper rabbit ear leaning slightly up-left
+                    cubicTo(28f * sx, 25f * sy, 25f * sx, 14f * sy, 21f * sx, 13f * sy)
+                    cubicTo(17f * sx, 13f * sy, 21f * sx, 26f * sy, 25f * sx, 37f * sy)
+                    // Lower floppy ear leaning left & curving down
+                    cubicTo(16f * sx, 30f * sy, 8f * sx, 33f * sy, 5f * sx, 44f * sy)
+                    cubicTo(4f * sx, 49f * sy, 8f * sx, 50f * sy, 12f * sx, 45f * sy)
+                    cubicTo(16f * sx, 40f * sy, 21f * sx, 40f * sy, 24f * sx, 44f * sy)
+                    // Cheek resting on propped arm
+                    cubicTo(22f * sx, 49f * sy, 24f * sx, 54f * sy, 28f * sx, 56f * sy)
+                    // Propped elbow going down to ground
+                    cubicTo(22f * sx, 60f * sy, 18f * sx, 67f * sy, 18f * sx, 74f * sy)
+                    cubicTo(18f * sx, 78f * sy, 24f * sx, 79f * sy, 31f * sx, 79f * sy)
+                    // Flat bottom torso & stretched bottom leg
+                    cubicTo(47f * sx, 80f * sy, 66f * sx, 79f * sy, 80f * sx, 79f * sy)
+                    cubicTo(87f * sx, 79f * sy, 93f * sx, 78f * sy, 93f * sx, 74f * sy)
+                    cubicTo(93f * sx, 71f * sy, 86f * sx, 71f * sy, 80f * sx, 71f * sy)
+                    // Shin up into bent knee cap
+                    cubicTo(77f * sx, 71f * sy, 76f * sx, 68f * sy, 76f * sx, 64f * sy)
+                    cubicTo(77f * sx, 55f * sy, 74f * sx, 46f * sy, 68f * sx, 46f * sy)
+                    cubicTo(63f * sx, 46f * sy, 60f * sx, 52f * sy, 59f * sx, 59f * sy)
+                    // Dip into waist / belly top edge
+                    cubicTo(53f * sx, 57f * sy, 45f * sx, 53f * sy, 41f * sx, 44f * sy)
+                    close()
+                }
+                drawPath(path = body, color = color, style = Fill)
+
+                // Gap between propped forearm and chest
+                val elbowHole = Path().apply {
+                    moveTo(29f * sx, 63f * sy)
+                    cubicTo(28f * sx, 69f * sy, 31f * sx, 72f * sy, 35f * sx, 71f * sy)
+                    cubicTo(37f * sx, 70f * sy, 36f * sx, 65f * sy, 33f * sx, 62f * sy)
+                    cubicTo(31f * sx, 61f * sy, 30f * sx, 61f * sy, 29f * sx, 63f * sy)
+                    close()
+                }
+                drawPath(path = elbowHole, color = cutoutColor, style = Fill)
+
+                // Resting arm accent line
+                val armCut = Path().apply {
+                    moveTo(49f * sx, 61f * sy)
+                    cubicTo(55f * sx, 62f * sy, 59f * sx, 65f * sy, 59f * sx, 70f * sy)
+                    cubicTo(59f * sx, 73f * sy, 55f * sx, 74f * sy, 49f * sx, 74f * sy)
+                }
+                drawPath(
+                    path = armCut,
+                    color = cutoutColor,
+                    style = Stroke(width = 2.6f * sx, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                )
+
+                // Bent knee accent line
+                val kneeCut = Path().apply {
+                    moveTo(66f * sx, 56f * sy)
+                    cubicTo(64f * sx, 63f * sy, 66f * sx, 71f * sy, 72f * sx, 74f * sy)
+                }
+                drawPath(
+                    path = kneeCut,
+                    color = cutoutColor,
+                    style = Stroke(width = 2.6f * sx, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                )
+            }
+
+            ClassicRabbitPose.EMBLEM -> {
+                val emblem = Path().apply {
+                    moveTo(63f * sx, 47f * sy)
+                    cubicTo(60f * sx, 32f * sy, 48f * sx, 19f * sy, 34f * sx, 15f * sy)
+                    cubicTo(45f * sx, 23f * sy, 52f * sx, 34f * sy, 54f * sx, 44f * sy)
+                    cubicTo(45f * sx, 36f * sy, 33f * sx, 28f * sy, 25f * sx, 23f * sy)
+                    cubicTo(20f * sx, 35f * sy, 21f * sx, 51f * sy, 31f * sx, 61f * sy)
+                    cubicTo(36f * sx, 66f * sy, 42f * sx, 68f * sy, 46f * sx, 68f * sy)
+                    cubicTo(38f * sx, 74f * sy, 29f * sx, 79f * sy, 20f * sx, 81f * sy)
+                    cubicTo(33f * sx, 81f * sy, 47f * sx, 77f * sy, 56f * sx, 70f * sy)
+                    cubicTo(64f * sx, 72f * sy, 74f * sx, 68f * sy, 82f * sx, 61f * sy)
+                    cubicTo(86f * sx, 58f * sy, 86f * sx, 53f * sy, 81f * sx, 51f * sy)
+                    cubicTo(75f * sx, 48f * sy, 68f * sx, 47f * sy, 63f * sx, 47f * sy)
+                    close()
+                }
+                drawPath(path = emblem, color = color, style = Fill)
+
+                val swoosh = Path().apply {
+                    moveTo(28f * sx, 69f * sy)
+                    cubicTo(40f * sx, 68f * sy, 51f * sx, 64f * sy, 58f * sx, 59f * sy)
+                }
+                drawPath(
+                    path = swoosh,
+                    color = cutoutColor,
+                    style = Stroke(width = 3.2f * sx, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                )
             }
         }
-
-        drawPath(path = path, color = color, style = Fill)
     }
 }
 

@@ -92,9 +92,9 @@ fun ClassicConnectingView(
     modifier: Modifier = Modifier
 ) {
     val label = if (selectedServer.isAuto) {
-        "PausaNet está encontrando o servidor mais rápido..."
+        "Turbo VPN está encontrando o servidor mais rápido..."
     } else {
-        "PausaNet está conectando a ${formatClassicServerChipLabel(selectedServer)}..."
+        "Turbo VPN está conectando a ${formatClassicServerChipLabel(selectedServer)}..."
     }
 
     val infinite = rememberInfiniteTransition(label = "connecting_pulse")
@@ -258,7 +258,7 @@ fun ClassicConnectedDashboard(
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(332.dp)
+                    .height(364.dp)
             ) {
                 val w = size.width
                 val h = size.height
@@ -272,7 +272,7 @@ fun ClassicConnectedDashboard(
                 drawClassicConcentricShield(
                     center = Offset(w / 2f, h * 0.49f),
                     outerWidth = w * 0.94f,
-                    outerHeight = 328.dp.toPx()
+                    outerHeight = 356.dp.toPx()
                 )
 
                 // White convex curve bottom
@@ -330,15 +330,16 @@ fun ClassicConnectedDashboard(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Resting rabbit icon inside shield
+                // Resting reclining rabbit icon inside shield
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(78.dp)
+                    modifier = Modifier.size(110.dp)
                 ) {
                     ClassicRabbitIcon(
-                        color = ConnOrange,
+                        color = Color(0xFFFF7A45),
                         pose = ClassicRabbitPose.RESTING,
-                        size = 76.dp
+                        cutoutColor = Color(0xFF3A4696),
+                        size = 110.dp
                     )
                 }
 
